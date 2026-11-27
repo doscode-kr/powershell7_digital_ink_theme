@@ -1,0 +1,41 @@
+{
+    "scheme": {
+        "name": "E-Ink Paper",
+        "background": "#FFFFFF",
+        "foreground": "#000000",
+        "cursorColor": "#000000",
+        "selectionBackground": "#C0C0C0",
+        "black": "#000000",
+        "red": "#000000",
+        "green": "#000000",
+        "yellow": "#000000",
+        "blue": "#000000",
+        "purple": "#000000",
+        "cyan": "#888888",
+        "white": "#FFFFFF",
+        "brightBlack": "#404040",
+        "brightRed": "#000000",
+        "brightGreen": "#000000",
+        "brightYellow": "#000000",
+        "brightBlue": "#000000",
+        "brightPurple": "#000000",
+        "brightCyan": "#000000",
+        "brightWhite": "#FFFFFF"
+    },
+    "profile": {
+        "antialiasingMode": "grayscale",
+        "colorScheme": "E-Ink Paper",
+        "cursorShape": "vintage",
+        "experimental.pixelShaderPath": "__SHADER_PATH__",
+        "font": {
+            "face": "Courier Prime, KoPubWorldBatang",
+            "size": 13,
+            "weight": "normal",
+            "cellHeight": "1.45"
+        },
+        "intenseTextStyle": "bold",
+        "opacity": 100,
+        "padding": "28, 22",
+        "useAcrylic": false
+    }
+}

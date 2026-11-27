@@ -1,0 +1,4 @@
+# 직접 넣은 글꼴(KoPub 등)은 저작권 때문에 올리지 않는다 — 재배포가 허용된 Courier Prime 만 저장소에 둔다
+fonts/*
+!fonts/CourierPrime-*.ttf
+!fonts/OFL-CourierPrime.txt
