@@ -19,15 +19,18 @@ pwsh -ExecutionPolicy Bypass -File .\install.ps1
 
 ### 한글 글꼴 (KoPub World 바탕)
 
-KoPub 글꼴은 저작권 때문에 저장소에 넣지 않았다.
-[한국출판인회의](https://www.kopus.org/biz-electronic-font2/)에서 «KoPub World 바탕체»를 받아 `fonts` 폴더에 ttf 파일을 넣고 `install.ps1` 을 다시 실행하면 함께 설치된다.
-(`fonts` 폴더에 넣은 다른 글꼴은 git 에 올라가지 않는다.)
+KoPub 글꼴은 저작권 때문에 저장소에 넣지 않았다. 대신 `install.ps1` 이 설치돼 있지 않으면
+[한국출판인회의 누리집](https://www.kopus.org/biz-electronic-font2/)에서 공식 글꼴 묶음(약 20MB)을 받아 바탕체만 설치한다.
+
+자동으로 못 받았으면(인터넷이 막혔거나 누리집 주소가 바뀌었을 때) 위 누리집에서 «KoPub World 바탕체»를 직접 받아
+`fonts` 폴더에 ttf 파일을 넣고 `install.ps1` 을 다시 실행한다. (`fonts` 폴더에 넣은 글꼴은 git 에 올라가지 않는다.)
+사용 조건은 누리집의 라이선스 안내를 따른다.
 
 ## 무엇을 바꾸나
 
 | 대상 | 바꾸는 것 |
 |---|---|
-| 글꼴 | `fonts` 폴더의 글꼴을 사용자 글꼴로 설치 (관리자 권한 필요 없음) |
+| 글꼴 | Courier Prime(저장소에 포함)과 KoPub World 바탕(누리집에서 받음)을 사용자 글꼴로 설치 (관리자 권한 필요 없음) |
 | Windows Terminal | «E-Ink Paper» 색표 추가 · PowerShell 프로필에 글꼴 13pt · 줄 간격 · 여백 · 회색조 글자 다듬기 · 종이 셰이더 |
 | PowerShell 프로필 (`$PROFILE`) | 맨 끝에 한 줄 추가 — 입력 글자색을 기본 글자색으로, `ls` 폴더 이름을 파란 바탕 대신 굵은 글자로, oh-my-posh 2.x 프롬프트 글자색 보정 |
 | git | `lg`·`lg1`·`lg2` 별칭의 흰 글자(`%C(white)`)를 기본 글자색으로. `lg` 가 없으면 새로 만든다 |
@@ -49,6 +52,7 @@ E-Ink 색표는 모든 색을 검정으로 바꾼다. 그래서 «흰 글자»�
 
 ```powershell
 .\install.ps1 -SkipFonts      # 글꼴 설치 건너뛰기
+.\install.ps1 -SkipKoPub      # KoPub 을 누리집에서 자동으로 받지 않기
 .\install.ps1 -SkipGit        # git 별칭 건드리지 않기
 .\install.ps1 -SkipClaude     # Claude Code 테마 건드리지 않기
 .\install.ps1 -ProfileGuid '{...}'   # 다른 Windows Terminal 프로필에 입히기
@@ -66,7 +70,7 @@ E-Ink 탭 안에서는 환경변수 `EINK_TERMINAL=1` 이 켜진다. 상태줄 �
 
 ```powershell
 pwsh -ExecutionPolicy Bypass -File .\uninstall.ps1               # 터미널 설정·프로필 한 줄·설치 폴더 제거
-pwsh -ExecutionPolicy Bypass -File .\uninstall.ps1 -RemoveFonts  # 글꼴까지 제거
+pwsh -ExecutionPolicy Bypass -File .\uninstall.ps1 -RemoveFonts  # Courier Prime 글꼴까지 제거 (KoPub 은 남긴다)
 ```
 
 git 별칭과 Claude Code 테마는 그대로 둔다 (어두운 탭에서도 잘 보이는 설정이다). Claude Code 테마는 `/theme` 에서 바꾼다.
@@ -74,4 +78,4 @@ git 별칭과 Claude Code 테마는 그대로 둔다 (어두운 탭에서도 잘
 ## 라이선스
 
 - Courier Prime — SIL Open Font License 1.1 ([`fonts/OFL-CourierPrime.txt`](fonts/OFL-CourierPrime.txt))
-- KoPub World 글꼴 — 한국출판인회의 (저장소에 포함하지 않음)
+- KoPub World 글꼴 — 한국출판인회의 (저장소에 포함하지 않음 · 설치할 때 공식 누리집에서 받음)
